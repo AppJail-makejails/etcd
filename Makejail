@@ -1,5 +1,6 @@
 ARG etcd_from=ghcr.io/appjail-makejails/etcd
 ARG etcd_tag=latest
 
+OPTION container=boot
 OPTION overwrite=force
 OPTION from=${etcd_from}:${etcd_tag}
