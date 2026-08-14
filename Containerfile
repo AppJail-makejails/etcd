@@ -15,7 +15,7 @@ LABEL org.opencontainers.image.title="etcd" \
 RUN set -xe; \
     \
     pkg update; \
-    pkg install -U coreos-etcd${ETCDVER}; \
+    pkg install coreos-etcd${ETCDVER}; \
     \
     if [ -z "${NO_PKGCLEAN}" ]; then \
         pkg clean -a; \
