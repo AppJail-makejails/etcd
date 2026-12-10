@@ -1,0 +1,58 @@
+services:
+  etcd:
+    image: ghcr.io/appjail-makejails/etcd:15.1-37
+    restart: unless-stopped
+    ports:
+      - 2379:2379/tcp
+      - 2380:2380/tcp
+    volumes:
+      - /containers/etcd/data:/data
+    environment:
+      ETCD_ADVERTISE_CLIENT_URLS: http://0.0.0.0:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://0.0.0.0:2380
+      ETCD_INITIAL_CLUSTER: default=http://0.0.0.0:2380
+      ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
+      ETCD_LISTEN_PEER_URLS: http://0.0.0.0:2380
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: etcd
+  description: 'A highly-available key value store for shared configuration and service discovery. etcd is inspired by zookeeper and doozer, with a focus on: * Simple: curl''able user facing API (HTTP+JSON) * Secure: optional SSL client cert authentication * Fast: benchmarked 1000s of writes/s per instance * Reliable: Properly distributed using Raft Etcd is written in Go and uses the raft consensus algorithm to manage a highly-available replicated log.'
+  category: Databases
+  upstream_url: https://github.com/etcd-io/etcd
+  web_url: https://etcd.io
+  appjail: true
+  docs:
+    ports:
+      "2379": Client API
+      "2380": Peer
+    volumes:
+      /data:
+        desc: Raft log and key-value database
+        level: primary
+    env:
+      ETCD_ADVERTISE_CLIENT_URLS:
+        desc: Client URLs advertised to clients. Must match the address clients use to reach this node
+        level: advanced
+      ETCD_INITIAL_ADVERTISE_PEER_URLS:
+        desc: Peer URLs advertised to other members. Must match the address other members use to reach this node
+        level: advanced
+      ETCD_INITIAL_CLUSTER:
+        desc: 'Initial cluster configuration for bootstrapping. Format: name=URL,name=URL'
+        level: advanced
+      ETCD_LISTEN_CLIENT_URLS:
+        desc: Addresses the client API listens on. The default of etcd is loopback only
+        level: advanced
+      ETCD_LISTEN_PEER_URLS:
+        desc: Addresses the peer API listens on. The default of etcd is loopback only
+        level: advanced
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced

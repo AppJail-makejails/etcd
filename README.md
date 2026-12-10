@@ -136,6 +136,11 @@ $ appjail oci exec etcd-node-0 etcdctl put foo bar
 
 ### Environment (OCI image)
 
+* `ETCD_ADVERTISE_CLIENT_URLS` (default: `http://0.0.0.0:2379`): Client URLs advertised to clients. Must match the address clients use to reach this node
+* `ETCD_INITIAL_ADVERTISE_PEER_URLS` (default: `http://0.0.0.0:2380`): Peer URLs advertised to other members. Must match the address other members use to reach this node
+* `ETCD_INITIAL_CLUSTER` (default: `default=http://0.0.0.0:2380`): Initial cluster configuration for bootstrapping. Format: name=URL,name=URL
+* `ETCD_LISTEN_CLIENT_URLS` (default: `http://0.0.0.0:2379`): Addresses the client API listens on. The default of etcd is loopback only
+* `ETCD_LISTEN_PEER_URLS` (default: `http://0.0.0.0:2380`): Addresses the peer API listens on. The default of etcd is loopback only
 * `PGID` (default: `1000`): Equivalent to `PUID` but for the Process Group ID.
 * `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
 * `UMASK` (default: `0022`): Override default umask setting.
