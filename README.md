@@ -11,7 +11,7 @@ Etcd is written in Go and uses the raft consensus algorithm to manage a highly-a
 
 etcd.io
 
-<img src="https://camo.githubusercontent.com/fe737347e56d56ae0044dc906f2e748bb917d367164e0fbd90858abaf9c9dcff/68747470733a2f2f692e70696e696d672e636f6d2f373336782f35342f39342f31632f35343934316364356233643038373436313137663432656261656338393563642e6a7067" width="30%" height="auto" alt="etcd logo">
+<img src="https://raw.githubusercontent.com/etcd-io/etcd/main/logos/etcd-horizontal-color.svg" width="30%" height="auto" alt="etcd logo">
 
 ## How to use this Makejail
 
